@@ -1,0 +1,24 @@
+name: watch
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+    inputs:
+      fail_test:
+        description: '일부러 틀린 주소로 실패시키기(메일 시험)'
+        required: false
+        default: ''
+permissions:
+  contents: read
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node watch.mjs
+        env:
+          FAIL_TEST: ${{ inputs.fail_test }}
